@@ -1,3 +1,58 @@
 import streamlit as st
-st.title('송로이의 첫 웹앱')
-st.write('안녕하세요🤔🤔🤔')
+
+# 1. 페이지 기본 설정 (브라우저 탭에 표시될 제목과 아이콘을 정합니다)
+st.set_page_config(
+    page_title="두근두근 급식실",
+    page_icon="🍱",
+    layout="centered"
+)
+
+# 2. 앱 화면 맨 위에 큰 제목과 날짜 안내 보여주기
+st.title("🍱 두근두근 급식실")
+st.subheader("📅 12월 3일(목) 점심 메뉴")
+st.write("오늘 급식에서 가장 기대되거나 맛있었던 메뉴에 하트(❤️)를 눌러 주세요!")
+st.divider() # 화면을 깔끔하게 나누는 구분선입니다
+
+# 3. 점심 메뉴 목록을 리스트(List)로 만들기
+lunch_menus = [
+    "친환경잡곡밥",
+    "꿀호떡",
+    "설렁탕",
+    "고등어무조림",
+    "시금치나물",
+    "미트볼데리야끼볶음",
+    "배추김치"
+]
+
+# 4. 각 메뉴의 하트(좋아요) 개수를 저장할 공간 만들기 (session_state)
+# 스트림릿은 버튼을 누를 때마다 코드가 처음부터 다시 실행됩니다.
+# 숫자가 0으로 초기화되지 않도록 st.session_state라는 기억 공간에 저장합니다.
+if "likes" not in st.session_state:
+    st.session_state.likes = {menu: 0 for menu in lunch_menus}
+
+# 5. 메뉴를 한 줄씩 화면에 보여주고 하트 버튼 달기
+for menu in lunch_menus:
+    # 한 줄을 왼쪽(메뉴 이름)과 오른쪽(하트 버튼) 두 칸으로 나눕니다 (비율 3:1)
+    col1, col2 = st.columns([3, 1])
+
+    with col1:
+        # 메뉴 이름을 글자로 한 줄씩 굵게 표시합니다
+        st.markdown(f"#### 🍽️ {menu}")
+
+    with col2:
+        # 현재 이 메뉴가 받은 하트 개수를 가져옵니다
+        current_likes = st.session_state.likes[menu]
+        
+        # 하트 버튼을 만들고, 버튼 글자에 현재 하트 수를 함께 보여줍니다
+        # key=menu는 각 버튼이 서로 다른 메뉴의 버튼임을 구분하기 위한 이름표입니다
+        if st.button(f"❤️ {current_likes}", key=menu, use_container_width=True):
+            # 버튼을 클릭하면 하트 수를 1 올립니다
+            st.session_state.likes[menu] += 1
+            # 화면에 바뀐 숫자를 즉시 반영하기 위해 새로고침합니다
+            st.rerun()
+
+st.divider()
+
+# 6. 전체 하트 합계 보여주기 (보너스 기능)
+total_likes = sum(st.session_state.likes.values())
+st.info(f"💖 지금까지 친구들이 누른 전체 하트 수: **{total_likes}개**")
