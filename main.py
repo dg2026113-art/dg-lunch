@@ -6,7 +6,7 @@ st.set_page_config(
     layout="centered",
 )
 
-# 배경 및 카드 스타일 CSS
+# 1. 배경 및 카드 디자인 CSS
 css = """
 <style>
 .stApp {
@@ -26,11 +26,12 @@ img {
 """
 st.markdown(css, unsafe_allow_html=True)
 
+# 2. 제목 및 안내
 st.title("🍱 두근두근 급식실")
 st.subheader("📅 12월 3일(목) 점심 메뉴")
 st.write("마음에 드는 메뉴에 ❤️ 또는 💔 버튼을 눌러 보세요!")
 
-# 점심 메뉴와 그림 주소
+# 3. 메뉴 이름과 그림 주소
 base = "https://greatsong.github.io/screens/meal/d/"
 menus = {
     "친환경잡곡밥": base + "c53d23e437.webp",
@@ -39,12 +40,4 @@ menus = {
     "고등어무조림": base + "99642e7234.webp",
     "시금치나물": base + "84e0a53dd7.webp",
     "미트볼데리야끼볶음": base + "9a1ecd6e01.webp",
-    "배추김치": base + "5c64fa15e3.webp",
-}
-
-# 점수 저장 공간 초기화
-if "likes" not in st.session_state:
-    st.session_state.likes = {m: 0 for m in menus}
-
-if "dislikes" not in st.session_state:
-    st.session_state.dislikes = {m: 0 for m
+    "배추김치": base + "5c64fa15
