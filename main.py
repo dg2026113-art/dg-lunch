@@ -49,12 +49,35 @@ def click_dislike(menu_name):
 
 st.divider()
 
-# [새로 추가된 부분] 가장 인기 많은 1위 메뉴를 맨 위에 왕관과 함께 띄우기
+# 가장 인기 많은 1위 메뉴를 맨 위에 왕관과 함께 띄우기
 best_menu = max(st.session_state.likes, key=st.session_state.likes.get)
 best_likes = st.session_state.likes[best_menu]
 
 if best_likes > 0:
     st.markdown("### 👑 오늘의 최고 인기 메뉴")
-    top_cols = st.columns([1, 3], vertical_alignment="center")
-    top_cols[0].image(lunch_menus[best_menu], width=90)
-    top
+    c1, c2 = st.columns([1, 3], vertical_alignment="center")
+    c1.image(lunch_menus[best_menu], width=90)
+    c2.success(f"**👑 1위: {best_menu}** (❤️ {best_likes}표)")
+else:
+    st.info("👑 아직 투표 전이에요! 마음에 드는 메뉴에 첫 번째 하트(❤️)를 눌러 1위를 만들어 주세요!")
+
+st.divider()
+
+# 메뉴 한 줄씩 화면에 출력
+for menu, img_url in lunch_menus.items():
+    cols = st.columns([1, 2.2, 1, 1], vertical_alignment="center")
+    cols[0].image(img_url, width=80)
+    cols[1].markdown(f"#### {menu}")
+
+    like_count = st.session_state.likes[menu]
+    cols[2].button(f"❤️ {like_count}", key=f"{menu}_like", on_click=click_like, args=(menu,), use_container_width=True)
+
+    dislike_count = st.session_state.dislikes[menu]
+    cols[3].button(f"💔 {dislike_count}", key=f"{menu}_dislike", on_click=click_dislike, args=(menu,), use_container_width=True)
+
+st.divider()
+
+# 전체 합계 표시
+total_likes = sum(st.session_state.likes.values())
+total_dislikes = sum(st.session_state.dislikes.values())
+st.info(f"📊 전체 반응 합계 — ❤️ 좋아요: **{total_likes}개**  |  💔 싫어요: **{total_dislikes}개**")
