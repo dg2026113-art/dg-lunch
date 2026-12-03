@@ -2,33 +2,26 @@ import streamlit as st
 
 st.set_page_config(page_title="두근두근 급식실", page_icon="🍱", layout="centered")
 
-# 배경 그라데이션과 카드 디자인을 적용하는 CSS 스타일
-st.markdown(
-    """
-    <style>
-    /* 전체 앱 배경을 따뜻한 크림-피치 그라데이션으로 변경 */
-    .stApp {
-        background: linear-gradient(135deg, #FFFDF7 0%, #FFEFE2 50%, #FCE4EC 100%);
-    }
-
-    /* 메뉴가 들어가는 가로 줄을 하얀 반투명 카드로 꾸미기 */
-    div[data-testid="stHorizontalBlock"] {
-        background-color: rgba(255, 255, 255, 0.85);
-        padding: 12px 16px;
-        border-radius: 16px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        margin-bottom: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.9);
-    }
-
-    /* 음식 사진 모서리를 둥글게 다듬기 */
-    img {
-        border-radius: 12px;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+# 배경 그라데이션과 카드 디자인 CSS
+css = """
+<style>
+.stApp {
+    background: linear-gradient(135deg, #FFFDF7 0%, #FFEFE2 50%, #FCE4EC 100%);
+}
+div[data-testid="stHorizontalBlock"] {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 12px 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+img {
+    border-radius: 12px;
+}
+</style>
+"""
+st.markdown(css, unsafe_allow_html=True)
 
 st.title("🍱 두근두근 급식실")
 st.subheader("📅 12월 3일(목) 점심 메뉴")
@@ -47,10 +40,10 @@ lunch_menus = {
 
 # 점수 저장 공간 초기화
 if "likes" not in st.session_state:
-    st.session_state.likes = {menu: 0 for menu in lunch_menus}
+    st.session_state.likes = {m: 0 for m in lunch_menus}
 
 if "dislikes" not in st.session_state:
-    st.session_state.dislikes = {menu: 0 for menu in lunch_menus}
+    st.session_state.dislikes = {m: 0 for m in lunch_menus}
 
 if "effect" not in st.session_state:
     st.session_state.effect = None
@@ -67,22 +60,15 @@ if st.session_state.effect == "dislike":
     st.session_state.effect = None
 
 # 버튼 클릭 시 실행할 함수
-def click_like(menu_name):
-    st.session_state.likes[menu_name] += 1
+def click_like(name):
+    st.session_state.likes[name] += 1
     st.session_state.effect = "like"
 
-def click_dislike(menu_name):
-    st.session_state.dislikes[menu_name] += 1
+def click_dislike(name):
+    st.session_state.dislikes[name] += 1
     st.session_state.effect = "dislike"
 
 st.divider()
 
 # 가장 인기 많은 1위 메뉴를 맨 위에 왕관과 함께 띄우기
-best_menu = max(st.session_state.likes, key=st.session_state.likes.get)
-best_likes = st.session_state.likes[best_menu]
-
-if best_likes > 0:
-    st.markdown("### 👑 오늘의 최고 인기 메뉴")
-    c1, c2 = st.columns([1, 3], vertical_alignment="center")
-    c1.image(lunch_menus[best_menu], width=90)
-    c2.success(f"**👑 1위: {best_menu}** (❤️ {best_likes
+best_menu = max(st.session_state.likes,
