@@ -11,10 +11,9 @@ st.set_page_config(
 st.title("🍱 두근두근 급식실")
 st.subheader("📅 12월 3일(목) 점심 메뉴")
 st.write("오늘 급식 메뉴 사진을 보고 좋아요(❤️) 또는 싫어요(💔) 버튼을 눌러 보세요!")
-st.divider()  # 화면을 깔끔하게 나누는 구분선입니다
+st.divider()
 
 # 3. 점심 메뉴 이름과 그림 주소를 딕셔너리(Dictionary)로 묶어 정리하기
-# '메뉴 이름': '이미지 URL' 형태로 짝지어 둡니다.
 lunch_menus = {
     "친환경잡곡밥": "https://greatsong.github.io/screens/meal/d/c53d23e437.webp",
     "꿀호떡": "https://greatsong.github.io/screens/meal/d/59b516dc57.webp",
@@ -38,27 +37,35 @@ if "effect" not in st.session_state:
 
 # 5. 저장된 효과가 있다면 화면에 실행하기
 if st.session_state.effect == "like":
-    st.balloons()  # 알록달록한 풍선이 날아오르는 효과
+    st.balloons()
     st.toast("좋아요를 눌렀어요! 맛있는 급식 시간 되세요! 🎉", icon="❤️")
     st.session_state.effect = None
 
 elif st.session_state.effect == "dislike":
-    st.snow()  # 차가운 눈송이가 내리는 효과
+    st.snow()
     st.toast("아쉬운 메뉴였군요! 다음엔 더 맛있는 메뉴가 나오길! ❄️", icon="💔")
     st.session_state.effect = None
 
 # 6. 메뉴 그림, 메뉴 이름, 좋아요 & 싫어요 버튼을 한 줄씩 배치하기
 for menu, img_url in lunch_menus.items():
-    # 한 줄을 4칸으로 나눕니다: [그림, 메뉴 이름, 좋아요 버튼, 싫어요 버튼]
-    # vertical_alignment="center"를 넣으면 사진과 글자, 버튼의 세로 높이가 가운데로 예쁘게 정렬됩니다.
     col_img, col_name, col_like, col_dislike = st.columns(
         [1, 2.2, 1, 1],
         vertical_alignment="center"
     )
 
     with col_img:
-        # 메뉴 이름 왼쪽에 메뉴 그림을 보여줍니다 (가로 너비 80px로 깔끔하게 통일)
         st.image(img_url, width=80)
 
     with col_name:
-        # 메뉴 이름을 글자로 한 줄씩 굵게 표시합니다
+        st.markdown(f"#### {menu}")
+
+    with col_like:
+        current_likes = st.session_state.likes[menu]
+        if st.button(f"❤️ {current_likes}", key=f"{menu}_like", use_container_width=True):
+            st.session_state.likes[menu] += 1
+            st.session_state.effect = "like"
+            st.rerun()
+
+    with col_dislike:
+        current_dislikes = st.session_state.dislikes[menu]
+        if st.button(f"💔 {current_dislikes}", key=f"{menu}_dislike", use_container_width=True):
