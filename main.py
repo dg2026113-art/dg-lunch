@@ -2,6 +2,34 @@ import streamlit as st
 
 st.set_page_config(page_title="두근두근 급식실", page_icon="🍱", layout="centered")
 
+# 배경 그라데이션과 카드 디자인을 적용하는 CSS 스타일
+st.markdown(
+    """
+    <style>
+    /* 전체 앱 배경을 따뜻한 크림-피치 그라데이션으로 변경 */
+    .stApp {
+        background: linear-gradient(135deg, #FFFDF7 0%, #FFEFE2 50%, #FCE4EC 100%);
+    }
+
+    /* 메뉴가 들어가는 가로 줄을 하얀 반투명 카드로 꾸미기 */
+    div[data-testid="stHorizontalBlock"] {
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 12px 16px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        margin-bottom: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* 음식 사진 모서리를 둥글게 다듬기 */
+    img {
+        border-radius: 12px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("🍱 두근두근 급식실")
 st.subheader("📅 12월 3일(목) 점심 메뉴")
 st.write("오늘 급식 메뉴 사진을 보고 좋아요(❤️) 또는 싫어요(💔) 버튼을 눌러 보세요!")
@@ -57,27 +85,4 @@ if best_likes > 0:
     st.markdown("### 👑 오늘의 최고 인기 메뉴")
     c1, c2 = st.columns([1, 3], vertical_alignment="center")
     c1.image(lunch_menus[best_menu], width=90)
-    c2.success(f"**👑 1위: {best_menu}** (❤️ {best_likes}표)")
-else:
-    st.info("👑 아직 투표 전이에요! 마음에 드는 메뉴에 첫 번째 하트(❤️)를 눌러 1위를 만들어 주세요!")
-
-st.divider()
-
-# 메뉴 한 줄씩 화면에 출력
-for menu, img_url in lunch_menus.items():
-    cols = st.columns([1, 2.2, 1, 1], vertical_alignment="center")
-    cols[0].image(img_url, width=80)
-    cols[1].markdown(f"#### {menu}")
-
-    like_count = st.session_state.likes[menu]
-    cols[2].button(f"❤️ {like_count}", key=f"{menu}_like", on_click=click_like, args=(menu,), use_container_width=True)
-
-    dislike_count = st.session_state.dislikes[menu]
-    cols[3].button(f"💔 {dislike_count}", key=f"{menu}_dislike", on_click=click_dislike, args=(menu,), use_container_width=True)
-
-st.divider()
-
-# 전체 합계 표시
-total_likes = sum(st.session_state.likes.values())
-total_dislikes = sum(st.session_state.dislikes.values())
-st.info(f"📊 전체 반응 합계 — ❤️ 좋아요: **{total_likes}개**  |  💔 싫어요: **{total_dislikes}개**")
+    c2.success(f"**👑 1위: {best_menu}** (❤️ {best_likes
